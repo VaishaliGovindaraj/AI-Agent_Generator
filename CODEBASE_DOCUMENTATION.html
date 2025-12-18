@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Productivity Assistant - Codebase Documentation</title>
+    <style>
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: A4;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+            body {
+                font-size: 11pt;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .cover-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .cover-page h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover-page .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cover-page .icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+        }
+
+        .cover-page .meta {
+            margin-top: 50px;
+            font-size: 1.1em;
+        }
+
+        .content-page {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 60px 20px;
+            text-align: center;
+            margin: 20px 0;
+            color: #666;
+            font-style: italic;
+        }
+
+        .code-structure {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .badge-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            padding: 5px 0;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER PAGE -->
+    <div class="cover-page page-break">
+        <div class="icon">🚀</div>
+        <h1>Personal Productivity Assistant</h1>
+        <div class="subtitle">AI-Powered Productivity Coach</div>
+        <div class="subtitle" style="font-size: 1.2em; opacity: 0.8;">Codebase Documentation & Technical Guide</div>
+        <div class="meta">
+            <p><strong>Technology Stack:</strong> Next.js 16, React 19, TypeScript, Tailwind CSS v4</p>
+            <p><strong>Project Type:</strong> AI Chatbot Application</p>
+            <p><strong>Documentation Date:</strong> December 2025</p>
+        </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="content-page page-break">
+        <h1>📑 Table of Contents</h1>
+        <div class="toc">
+            <ul>
+                <li><strong>1.</strong> Project Overview & Architecture</li>
+                <li><strong>2.</strong> Technology Stack & Dependencies</li>
+                <li><strong>3.</strong> Project Structure & File Organization</li>
+                <li><strong>4.</strong> Core Components Deep Dive</li>
+                <li><strong>5.</strong> AI Response System & Logic</li>
+                <li><strong>6.</strong> UI/UX Design & Styling</li>
+                <li><strong>7.</strong> Features & Functionality</li>
+                <li><strong>8.</strong> Usage Instructions & Customization</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PAGE 1: PROJECT OVERVIEW -->
+    <div class="content-page page-break">
+        <h1>1. Project Overview & Architecture</h1>
+
+        <h2>1.1 What is This Project?</h2>
+        <p>
+            The Personal Productivity Assistant is an interactive AI chatbot application built with modern web technologies.
+            It serves as a conversational productivity coach that helps users improve their work habits, manage time effectively,
+            and overcome common productivity challenges.
+        </p>
+
+        <div class="info-box">
+            <strong>🎯 Key Objective:</strong> Provide instant, intelligent productivity advice through an engaging chat interface
+            without requiring external API calls or complex backend infrastructure.
+        </div>
+
+        <h2>1.2 Architecture Overview</h2>
+        <p>
+            The application follows a modern <strong>client-side architecture</strong> using Next.js App Router with React Server
+            Components and Client Components pattern:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Layer</th>
+                    <th>Technology</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Frontend Framework</strong></td>
+                    <td>Next.js 16 (App Router)</td>
+                    <td>Server-side rendering, routing, and optimization</td>
+                </tr>
+                <tr>
+                    <td><strong>UI Library</strong></td>
+                    <td>React 19</td>
+                    <td>Component-based UI with hooks</td>
+                </tr>
+                <tr>
+                    <td><strong>Language</strong></td>
+                    <td>TypeScript</td>
+                    <td>Type safety and better developer experience</td>
+                </tr>
+                <tr>
+                    <td><strong>Styling</strong></td>
+                    <td>Tailwind CSS v4</td>
+                    <td>Utility-first styling with dark mode support</td>
+                </tr>
+                <tr>
+                    <td><strong>AI Logic</strong></td>
+                    <td>Custom keyword matching</td>
+                    <td>Pattern-based response generation</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>1.3 Application Flow</h2>
+        <div class="code-structure">
+User lands on homepage (/)
+    ↓
+Clicks "Launch Agent" button
+    ↓
+Navigates to /productivity-assistant
+    ↓
+Chat interface loads with welcome message
+    ↓
+User types question → AI analyzes keywords → Generates response
+    ↓
+Response displayed with typing animation
+    ↓
+Conversation continues...
+        </div>
+
+        <h2>1.4 Design Principles</h2>
+        <ul>
+            <li><strong>Simplicity:</strong> No external API dependencies, runs completely client-side</li>
+            <li><strong>Responsiveness:</strong> Works seamlessly on desktop, tablet, and mobile devices</li>
+            <li><strong>Accessibility:</strong> Clear visual hierarchy and keyboard navigation support</li>
+            <li><strong>Performance:</strong> Fast load times with Next.js optimization</li>
+            <li><strong>Extensibility:</strong> Easy to add new topics and customize responses</li>
+        </ul>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Homepage showing "AI Agent Generator" with agent card
+            <br>(Open http://localhost:3000 and take screenshot)
+        </div>
+    </div>
+
+    <!-- PAGE 2: TECHNOLOGY STACK -->
+    <div class="content-page page-break">
+        <h1>2. Technology Stack & Dependencies</h1>
+
+        <h2>2.1 Core Technologies</h2>
+
+        <h3>Next.js 16.0.10</h3>
+        <p>
+            Next.js is a React framework that provides server-side rendering, static site generation, and excellent developer experience.
+            We use the <strong>App Router</strong> (introduced in Next.js 13+) which offers:
+        </p>
+        <ul>
+            <li>File-based routing with nested layouts</li>
+            <li>React Server Components by default</li>
+            <li>Improved data fetching patterns</li>
+            <li>Built-in optimization for fonts, images, and scripts</li>
+        </ul>
+
+        <h3>React 19.2.1</h3>
+        <p>
+            React 19 brings the latest features including improved hooks and better performance. Key React features used:
+        </p>
+        <ul>
+            <li><code>useState</code> - Managing messages and input state</li>
+            <li><code>useEffect</code> - Auto-scrolling to latest messages</li>
+            <li><code>useRef</code> - DOM reference for scroll behavior</li>
+        </ul>
+
+        <h3>TypeScript 5.x</h3>
+        <p>
+            TypeScript provides static typing, which helps catch errors early and improves code maintainability. We define interfaces for:
+        </p>
+        <pre><code>interface Message {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: Date;
+}</code></pre>
+
+        <h3>Tailwind CSS v4</h3>
+        <p>
+            Tailwind provides utility classes for rapid UI development. Features used:
+        </p>
+        <ul>
+            <li><strong>Responsive design:</strong> <code>sm:</code>, <code>md:</code>, <code>lg:</code> prefixes</li>
+            <li><strong>Dark mode:</strong> <code>dark:</code> prefix for dark theme styles</li>
+            <li><strong>Gradients:</strong> <code>bg-gradient-to-br</code>, <code>from-blue-500</code>, <code>to-purple-600</code></li>
+            <li><strong>Flexbox/Grid:</strong> <code>flex</code>, <code>grid</code>, <code>items-center</code>, <code>justify-between</code></li>
+        </ul>
+
+        <h2>2.2 Package.json Overview</h2>
+        <pre><code>{
+  "name": "ai-agent",
+  "version": "0.1.0",
+  "dependencies": {
+    "next": "16.0.10",
+    "react": "19.2.1",
+    "react-dom": "19.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}</code></pre>
+
+        <div class="highlight">
+            <strong>💡 Note:</strong> This is a minimal dependency setup. No external AI APIs, no database, no authentication -
+            keeping it simple and free to use!
+        </div>
+
+        <h2>2.3 Configuration Files</h2>
+
+        <h3>next.config.ts</h3>
+        <p>Next.js configuration for build settings and optimizations.</p>
+
+        <h3>tsconfig.json</h3>
+        <p>TypeScript compiler options including path aliases and module resolution.</p>
+
+        <h3>postcss.config.mjs</h3>
+        <p>PostCSS configuration for Tailwind CSS processing.</p>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: VS Code showing project structure in sidebar
+            <br>(Show file tree with all configuration files)
+        </div>
+    </div>
+
+    <!-- PAGE 3: PROJECT STRUCTURE -->
+    <div class="content-page page-break">
+        <h1>3. Project Structure & File Organization</h1>
+
+        <h2>3.1 Directory Structure</h2>
+        <div class="code-structure">
+<strong>AI-Agent_Generator/</strong>
+├── <strong>src/</strong>
+│   └── <strong>app/</strong>
+│       ├── <strong>favicon.ico</strong>
+│       ├── <strong>layout.tsx</strong>          # Root layout with metadata
+│       ├── <strong>page.tsx</strong>            # Homepage
+│       ├── <strong>globals.css</strong>         # Global styles
+│       └── <strong>productivity-assistant/</strong>
+│           └── <strong>page.tsx</strong>        # AI chatbot page
+├── <strong>public/</strong>                  # Static assets
+├── <strong>package.json</strong>            # Dependencies
+├── <strong>tsconfig.json</strong>           # TypeScript config
+├── <strong>next.config.ts</strong>          # Next.js config
+├── <strong>postcss.config.mjs</strong>      # PostCSS config
+├── <strong>README.md</strong>               # Project readme
+├── <strong>AI_AGENT_GUIDE.md</strong>       # Usage guide
+└── <strong>CODEBASE_DOCUMENTATION.html</strong> # This file
+        </div>
+
+        <h2>3.2 File Descriptions</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>File</th>
+                    <th>Purpose</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>src/app/layout.tsx</code></td>
+                    <td>Root layout component with metadata, fonts, and global HTML structure</td>
+                    <td>Server Component</td>
+                </tr>
+                <tr>
+                    <td><code>src/app/page.tsx</code></td>
+                    <td>Homepage with agent launcher card</td>
+                    <td>Server Component</td>
+                </tr>
+                <tr>
+                    <td><code>src/app/productivity-assistant/page.tsx</code></td>
+                    <td>Main AI chatbot interface with all logic</td>
+                    <td>Client Component</td>
+                </tr>
+                <tr>
+                    <td><code>src/app/globals.css</code></td>
+                    <td>Global CSS including Tailwind directives</td>
+                    <td>Stylesheet</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>3.3 Routing Structure</h2>
+        <p>Next.js App Router uses file-system based routing:</p>
+        <ul>
+            <li><code>/</code> → <code>src/app/page.tsx</code> (Homepage)</li>
+            <li><code>/productivity-assistant</code> → <code>src/app/productivity-assistant/page.tsx</code> (Chat interface)</li>
+        </ul>
+
+        <h2>3.4 Key File: layout.tsx</h2>
+        <pre><code>export const metadata: Metadata = {
+  title: "AI Agent Generator - Your Personal AI Assistants",
+  description: "Explore AI-powered agents for productivity, task management, and more",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly&lt;{ children: React.ReactNode }&gt;) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body className={`${geistSans.variable} ${geistMono.variable} antialiased`}&gt;
+        {children}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+
+        <div class="info-box">
+            <strong>📘 Layout Component:</strong> This wraps all pages and sets up fonts (Geist Sans and Geist Mono) and metadata for SEO.
+        </div>
+
+        <h2>3.5 Key File: page.tsx (Homepage)</h2>
+        <p>The homepage features:</p>
+        <ul>
+            <li>Gradient background with modern design</li>
+            <li>Agent card with icon, description, and launch button</li>
+            <li>Responsive layout that adapts to screen size</li>
+            <li>Dark mode support</li>
+        </ul>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Homepage in light mode
+            <br>(http://localhost:3000 - full page view)
+        </div>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Homepage in dark mode
+            <br>(Toggle dark mode in browser and take screenshot)
+        </div>
+    </div>
+
+    <!-- PAGE 4: CORE COMPONENTS -->
+    <div class="content-page page-break">
+        <h1>4. Core Components Deep Dive</h1>
+
+        <h2>4.1 ProductivityAssistant Component</h2>
+        <p>
+            Located at <code>src/app/productivity-assistant/page.tsx</code>, this is the heart of the application.
+            It's a <span class="badge badge-warning">'use client'</span> component that handles all chat functionality.
+        </p>
+
+        <h3>State Management</h3>
+        <pre><code>const [messages, setMessages] = useState&lt;Message[]&gt;([...]);
+const [input, setInput] = useState('');
+const [isTyping, setIsTyping] = useState(false);
+const messagesEndRef = useRef&lt;HTMLDivElement&gt;(null);</code></pre>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>State</th>
+                    <th>Type</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>messages</code></td>
+                    <td>Message[]</td>
+                    <td>Stores all chat messages (user and assistant)</td>
+                </tr>
+                <tr>
+                    <td><code>input</code></td>
+                    <td>string</td>
+                    <td>Current value of the textarea input</td>
+                </tr>
+                <tr>
+                    <td><code>isTyping</code></td>
+                    <td>boolean</td>
+                    <td>Shows typing indicator when AI is "thinking"</td>
+                </tr>
+                <tr>
+                    <td><code>messagesEndRef</code></td>
+                    <td>RefObject</td>
+                    <td>Reference to bottom of chat for auto-scrolling</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Message Interface</h3>
+        <pre><code>interface Message {
+  id: string;           // Unique identifier (timestamp)
+  role: 'user' | 'assistant';  // Message sender
+  content: string;      // Message text
+  timestamp: Date;      // When message was sent
+}</code></pre>
+
+        <h2>4.2 Key Functions</h2>
+
+        <h3>handleSendMessage()</h3>
+        <p>Processes user input and generates AI response:</p>
+        <pre><code>const handleSendMessage = async () => {
+  if (!input.trim()) return;
+
+  // 1. Create user message
+  const userMessage: Message = { ... };
+  setMessages(prev => [...prev, userMessage]);
+
+  // 2. Clear input and show typing
+  setInput('');
+  setIsTyping(true);
+
+  // 3. Generate response after delay
+  setTimeout(() => {
+    const response = generateResponse(input);
+    const assistantMessage: Message = { ... };
+    setMessages(prev => [...prev, assistantMessage]);
+    setIsTyping(false);
+  }, 800 + Math.random() * 800);
+};</code></pre>
+
+        <div class="highlight">
+            <strong>⏱️ Timing Strategy:</strong> Random delay (800-1600ms) simulates human-like thinking time and makes the interaction feel more natural.
+        </div>
+
+        <h3>generateResponse()</h3>
+        <p>The AI brain - analyzes user input and returns appropriate response:</p>
+        <pre><code>const generateResponse = (userMessage: string): string => {
+  const lowerMessage = userMessage.toLowerCase();
+
+  // Pattern matching for different topics
+  if (lowerMessage.includes('task')) {
+    return "Task management advice...";
+  }
+  if (lowerMessage.includes('pomodoro')) {
+    return "Pomodoro technique explanation...";
+  }
+  // ... more patterns
+
+  // Default response if no match
+  return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+};</code></pre>
+
+        <h3>scrollToBottom()</h3>
+        <p>Ensures latest message is always visible:</p>
+        <pre><code>const scrollToBottom = () => {
+  messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+};
+
+useEffect(() => {
+  scrollToBottom();
+}, [messages]);</code></pre>
+
+        <h2>4.3 UI Components Breakdown</h2>
+
+        <h3>Header</h3>
+        <ul>
+            <li>App title with gradient icon</li>
+            <li>"Home" button for navigation</li>
+            <li>Fixed at top with backdrop blur</li>
+        </ul>
+
+        <h3>Chat Container</h3>
+        <ul>
+            <li>Scrollable message area</li>
+            <li>User messages (blue, right-aligned)</li>
+            <li>Assistant messages (white, left-aligned)</li>
+            <li>Typing indicator with bouncing dots</li>
+        </ul>
+
+        <h3>Quick Actions</h3>
+        <ul>
+            <li>Only shown on initial load</li>
+            <li>Pre-filled question buttons</li>
+            <li>Helps users get started quickly</li>
+        </ul>
+
+        <h3>Input Area</h3>
+        <ul>
+            <li>Auto-expanding textarea</li>
+            <li>Send button with airplane icon</li>
+            <li>Keyboard shortcuts (Enter to send)</li>
+        </ul>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Chat interface with welcome message and quick actions
+            <br>(http://localhost:3000/productivity-assistant - initial state)
+        </div>
+    </div>
+
+    <!-- PAGE 5: AI RESPONSE SYSTEM -->
+    <div class="content-page page-break">
+        <h1>5. AI Response System & Logic</h1>
+
+        <h2>5.1 Pattern Matching Strategy</h2>
+        <p>
+            The AI uses keyword-based pattern matching to determine which response to provide. This is simple but effective for a
+            domain-specific chatbot focused on productivity.
+        </p>
+
+        <h3>How It Works</h3>
+        <ol>
+            <li>Convert user message to lowercase</li>
+            <li>Check for specific keywords using <code>includes()</code></li>
+            <li>Return first matching response</li>
+            <li>Fall back to random default response if no match</li>
+        </ol>
+
+        <h2>5.2 Topic Coverage</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Topic</th>
+                    <th>Keywords</th>
+                    <th>Response Includes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Task Management</strong></td>
+                    <td>task, todo</td>
+                    <td>Eisenhower Matrix, 2-minute rule, prioritization</td>
+                </tr>
+                <tr>
+                    <td><strong>Pomodoro</strong></td>
+                    <td>pomodoro, focus</td>
+                    <td>25-minute cycles, break times, focus tips</td>
+                </tr>
+                <tr>
+                    <td><strong>Time Management</strong></td>
+                    <td>time + manage</td>
+                    <td>Time blocking, 80/20 rule, time audits</td>
+                </tr>
+                <tr>
+                    <td><strong>Procrastination</strong></td>
+                    <td>procrastinat, distract</td>
+                    <td>5-second rule, friction removal, accountability</td>
+                </tr>
+                <tr>
+                    <td><strong>Work-Life Balance</strong></td>
+                    <td>balance, stress, burnout</td>
+                    <td>Boundaries, energy management, self-care</td>
+                </tr>
+                <tr>
+                    <td><strong>Goals</strong></td>
+                    <td>goal, plan</td>
+                    <td>SMART goals, goal breakdown, tracking</td>
+                </tr>
+                <tr>
+                    <td><strong>Morning Routine</strong></td>
+                    <td>morning, routine</td>
+                    <td>SAVERS method, morning habits</td>
+                </tr>
+                <tr>
+                    <td><strong>Tools</strong></td>
+                    <td>tool, app</td>
+                    <td>GTD, Kanban, productivity systems</td>
+                </tr>
+                <tr>
+                    <td><strong>Motivation</strong></td>
+                    <td>motivat, inspire</td>
+                    <td>Intrinsic motivation, vision boards, tracking</td>
+                </tr>
+                <tr>
+                    <td><strong>Meetings</strong></td>
+                    <td>meeting</td>
+                    <td>Agenda setting, effective meetings, async communication</td>
+                </tr>
+                <tr>
+                    <td><strong>Email</strong></td>
+                    <td>email, inbox</td>
+                    <td>Inbox Zero, batching, 2-minute rule</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>5.3 Example Response Structure</h2>
+        <pre><code>if (lowerMessage.includes('pomodoro')) {
+  return `The Pomodoro Technique is excellent for maintaining focus!
+
+**How it works:**
+1. Choose a task
+2. Set a timer for 25 minutes
+3. Work with full focus until the timer rings
+4. Take a 5-minute break
+5. After 4 pomodoros, take a longer 15-30 minute break
+
+**Tips for success:**
+• Eliminate distractions before starting
+• Use the break time to move, stretch, or rest your eyes
+• Track completed pomodoros to measure productivity
+• Adjust timing if needed (try 50/10 for longer focus sessions)
+
+Ready to start your first pomodoro session?`;
+}</code></pre>
+
+        <h2>5.4 Default Responses</h2>
+        <p>When no specific pattern matches, the system returns one of three general productivity responses that:</p>
+        <ul>
+            <li>Acknowledge the user's question</li>
+            <li>Provide general productivity principles</li>
+            <li>Ask for clarification to guide to specific topics</li>
+        </ul>
+
+        <div class="success-box">
+            <strong>✅ Extensibility:</strong> Adding new topics is easy - just add another <code>if</code> block with keywords and response!
+        </div>
+
+        <h2>5.5 Response Quality Features</h2>
+        <ul>
+            <li><strong>Structured formatting:</strong> Uses headers, bullet points, numbered lists</li>
+            <li><strong>Actionable advice:</strong> Practical tips users can implement immediately</li>
+            <li><strong>Follow-up questions:</strong> Keeps conversation flowing naturally</li>
+            <li><strong>Emoji usage:</strong> Makes content more engaging and scannable</li>
+            <li><strong>Frameworks mentioned:</strong> SMART goals, Eisenhower Matrix, 80/20 rule, etc.</li>
+        </ul>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Chat showing a task management response with formatted content
+            <br>(Type "How do I manage my tasks better?" and capture the response)
+        </div>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Chat showing Pomodoro technique response
+            <br>(Type "Tell me about the Pomodoro technique" and capture)
+        </div>
+    </div>
+
+    <!-- PAGE 6: UI/UX DESIGN -->
+    <div class="content-page page-break">
+        <h1>6. UI/UX Design & Styling</h1>
+
+        <h2>6.1 Design System</h2>
+
+        <h3>Color Palette</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Element</th>
+                    <th>Light Mode</th>
+                    <th>Dark Mode</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Background</td>
+                    <td>Blue-Purple gradient (#667eea → #764ba2)</td>
+                    <td>Gray gradient (900 → 800)</td>
+                </tr>
+                <tr>
+                    <td>User messages</td>
+                    <td>Blue gradient (500 → 600)</td>
+                    <td>Blue gradient (500 → 600)</td>
+                </tr>
+                <tr>
+                    <td>Assistant messages</td>
+                    <td>White (#ffffff)</td>
+                    <td>Dark gray (#1f2937)</td>
+                </tr>
+                <tr>
+                    <td>Text</td>
+                    <td>Gray-900</td>
+                    <td>White/Zinc-50</td>
+                </tr>
+                <tr>
+                    <td>Accents</td>
+                    <td>Blue-500, Purple-600</td>
+                    <td>Blue-400, Purple-500</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Typography</h3>
+        <ul>
+            <li><strong>Primary font:</strong> Geist Sans (variable font)</li>
+            <li><strong>Monospace font:</strong> Geist Mono (for code)</li>
+            <li><strong>Heading sizes:</strong> text-3xl (48px), text-xl (20px), text-sm (14px)</li>
+            <li><strong>Line height:</strong> 1.6 for readability</li>
+        </ul>
+
+        <h2>6.2 Layout Principles</h2>
+
+        <h3>Responsive Breakpoints</h3>
+        <pre><code>// Tailwind breakpoints used:
+sm: '640px'   // Small tablets
+md: '768px'   // Tablets
+lg: '1024px'  // Desktops
+
+// Example usage:
+className="flex flex-col sm:flex-row md:gap-6 lg:max-w-4xl"</code></pre>
+
+        <h3>Component Hierarchy</h3>
+        <div class="code-structure">
+<strong>Chat Interface Layout:</strong>
+
+┌─────────────────────────────────────┐
+│ Header (Fixed)                      │  ← Title, icon, home button
+├─────────────────────────────────────┤
+│                                     │
+│  Message Area (Scrollable)          │  ← User & assistant messages
+│  • User message (right)             │
+│  • Assistant message (left)         │
+│  • Typing indicator                 │
+│                                     │
+├─────────────────────────────────────┤
+│ Quick Actions (Conditional)         │  ← Only on first load
+├─────────────────────────────────────┤
+│ Input Area (Fixed)                  │  ← Textarea + send button
+└─────────────────────────────────────┘
+        </div>
+
+        <h2>6.3 Interactive Elements</h2>
+
+        <h3>Hover Effects</h3>
+        <pre><code>// Quick action buttons
+hover:border-blue-500 hover:bg-blue-50 hover:text-blue-700
+
+// Send button
+hover:from-blue-600 hover:to-blue-700 hover:shadow-lg
+
+// Agent card on homepage
+hover:shadow-xl</code></pre>
+
+        <h3>Animations</h3>
+        <ul>
+            <li><strong>Typing indicator:</strong> Three dots with bouncing animation at different delays</li>
+            <li><strong>Message appearance:</strong> Smooth fade-in when added to chat</li>
+            <li><strong>Scroll behavior:</strong> Smooth scrolling to new messages</li>
+            <li><strong>Textarea expansion:</strong> Auto-grows as user types (max 120px)</li>
+        </ul>
+
+        <pre><code>// Typing dots animation
+&lt;div className="animate-bounce [animation-delay:-0.3s]"&gt;&lt;/div&gt;
+&lt;div className="animate-bounce [animation-delay:-0.15s]"&gt;&lt;/div&gt;
+&lt;div className="animate-bounce"&gt;&lt;/div&gt;</code></pre>
+
+        <h2>6.4 Accessibility Features</h2>
+        <ul>
+            <li><strong>Keyboard navigation:</strong> Enter to send, Shift+Enter for new line</li>
+            <li><strong>Focus indicators:</strong> Blue ring on focused elements</li>
+            <li><strong>Semantic HTML:</strong> Proper use of header, main, button, textarea</li>
+            <li><strong>Color contrast:</strong> WCAG AA compliant text/background ratios</li>
+            <li><strong>Disabled states:</strong> Visual feedback when send button is disabled</li>
+        </ul>
+
+        <h2>6.5 Mobile Optimization</h2>
+        <ul>
+            <li>Touch-friendly button sizes (min 48px)</li>
+            <li>Responsive padding and margins</li>
+            <li>Flexible textarea that works with mobile keyboards</li>
+            <li>Optimized font sizes for small screens</li>
+        </ul>
+
+        <div class="info-box">
+            <strong>🎨 Design Philosophy:</strong> Clean, modern, and professional while remaining approachable and friendly.
+            The gradient accents add visual interest without overwhelming the content.
+        </div>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Mobile view of chat interface
+            <br>(Resize browser to ~375px width and capture)
+        </div>
+    </div>
+
+    <!-- PAGE 7: FEATURES & USAGE -->
+    <div class="content-page page-break">
+        <h1>7. Features & Functionality</h1>
+
+        <h2>7.1 Core Features</h2>
+
+        <div class="success-box">
+            <strong>✨ Feature Highlights:</strong>
+            <ul style="margin-top: 10px; margin-bottom: 0;">
+                <li>Real-time chat with instant responses</li>
+                <li>11+ productivity topics with detailed advice</li>
+                <li>Context-aware responses based on keywords</li>
+                <li>Beautiful, modern UI with dark mode</li>
+                <li>No external dependencies or API costs</li>
+            </ul>
+        </div>
+
+        <h3>1. Conversational Interface</h3>
+        <p>Natural chat experience with:</p>
+        <ul>
+            <li>Message history preserved during session</li>
+            <li>Timestamp display for each message</li>
+            <li>Visual distinction between user and AI messages</li>
+            <li>Typing indicator for feedback</li>
+        </ul>
+
+        <h3>2. Intelligent Response System</h3>
+        <p>Pattern matching identifies user intent and provides relevant advice on:</p>
+        <ul>
+            <li>Task management and prioritization</li>
+            <li>Time management strategies</li>
+            <li>Focus and concentration techniques</li>
+            <li>Overcoming procrastination</li>
+            <li>Work-life balance</li>
+            <li>Goal setting and achievement</li>
+            <li>Morning routines</li>
+            <li>Productivity tools and frameworks</li>
+            <li>Motivation and inspiration</li>
+            <li>Meeting management</li>
+            <li>Email organization</li>
+        </ul>
+
+        <h3>3. Quick Actions</h3>
+        <p>Pre-configured questions help users discover features:</p>
+        <pre><code>const quickActions = [
+  'How do I manage my tasks better?',
+  'Tell me about the Pomodoro technique',
+  'How can I stop procrastinating?',
+  'Help me with time management',
+  'Tips for work-life balance',
+];</code></pre>
+
+        <h3>4. Responsive Design</h3>
+        <p>Works seamlessly across devices:</p>
+        <ul>
+            <li>Mobile (320px+): Single column, optimized touch targets</li>
+            <li>Tablet (768px+): Better spacing, two-column layouts</li>
+            <li>Desktop (1024px+): Full experience with optimal spacing</li>
+        </ul>
+
+        <h3>5. Dark Mode Support</h3>
+        <p>Automatically adapts to system preferences using Tailwind's <code>dark:</code> prefix:</p>
+        <pre><code>// Example from code
+className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white"</code></pre>
+
+        <h2>7.2 User Workflow</h2>
+
+        <h3>First-Time User</h3>
+        <ol>
+            <li>Lands on homepage, sees "Productivity Assistant" card</li>
+            <li>Clicks "Launch Agent" button</li>
+            <li>Greeted with welcome message explaining capabilities</li>
+            <li>Sees quick action buttons for common topics</li>
+            <li>Clicks a quick action or types custom question</li>
+            <li>Receives detailed, formatted response</li>
+            <li>Continues conversation based on needs</li>
+        </ol>
+
+        <h3>Returning User</h3>
+        <ol>
+            <li>Direct navigation to <code>/productivity-assistant</code></li>
+            <li>Immediately types question (familiar with interface)</li>
+            <li>Gets answer and explores related topics</li>
+            <li>Uses as quick reference for productivity tips</li>
+        </ol>
+
+        <h2>7.3 Usage Instructions</h2>
+
+        <div class="info-box">
+            <strong>🚀 Getting Started:</strong>
+            <pre style="background: transparent; color: inherit; padding: 10px 0; margin: 10px 0;"><code>1. npm install
+2. npm run dev
+3. Open http://localhost:3000
+4. Click "Launch Agent"
+5. Start chatting!</code></pre>
+        </div>
+
+        <h3>Sample Questions to Try</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Example Questions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Task Management</td>
+                    <td>"How do I prioritize tasks?", "Task management tips"</td>
+                </tr>
+                <tr>
+                    <td>Focus</td>
+                    <td>"Help me focus", "What is the Pomodoro technique?"</td>
+                </tr>
+                <tr>
+                    <td>Procrastination</td>
+                    <td>"I keep procrastinating", "Stop procrastination"</td>
+                </tr>
+                <tr>
+                    <td>Balance</td>
+                    <td>"Work life balance tips", "I'm feeling burned out"</td>
+                </tr>
+                <tr>
+                    <td>Goals</td>
+                    <td>"How to set goals?", "Goal planning advice"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>7.4 Customization Options</h2>
+
+        <h3>Adding New Topics</h3>
+        <p>Edit <code>generateResponse()</code> function:</p>
+        <pre><code>if (lowerMessage.includes('your-keyword')) {
+  return "Your custom advice here...";
+}</code></pre>
+
+        <h3>Modifying UI Colors</h3>
+        <p>Update Tailwind classes:</p>
+        <pre><code>// Change primary color from blue/purple to green/teal:
+from-blue-500 to-purple-600  →  from-green-500 to-teal-600</code></pre>
+
+        <h3>Changing Quick Actions</h3>
+        <p>Update the <code>quickActions</code> array with new questions</p>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Chat conversation showing multiple message exchanges
+            <br>(Have a full conversation with 4-5 back-and-forth messages)
+        </div>
+
+        <div class="screenshot-placeholder">
+            📸 Screenshot: Typing indicator in action
+            <br>(Capture the three bouncing dots while AI is "thinking")
+        </div>
+    </div>
+
+    <!-- CONCLUSION PAGE -->
+    <div class="content-page">
+        <h1>8. Conclusion & Next Steps</h1>
+
+        <h2>8.1 Project Summary</h2>
+        <p>
+            The Personal Productivity Assistant demonstrates how modern web technologies can create engaging,
+            intelligent user experiences without complex backend infrastructure or expensive API calls.
+        </p>
+
+        <div class="success-box">
+            <strong>🎯 Key Achievements:</strong>
+            <ul style="margin-top: 10px; margin-bottom: 0;">
+                <li><strong>518 lines of code added</strong> across 4 files</li>
+                <li><strong>11+ productivity topics</strong> with detailed responses</li>
+                <li><strong>100% client-side</strong> - no server costs</li>
+                <li><strong>Fully responsive</strong> - mobile to desktop</li>
+                <li><strong>Dark mode support</strong> - modern UX</li>
+                <li><strong>TypeScript powered</strong> - type-safe code</li>
+            </ul>
+        </div>
+
+        <h2>8.2 Technical Highlights</h2>
+        <ul>
+            <li><strong>Modern Stack:</strong> Next.js 16 + React 19 + TypeScript + Tailwind v4</li>
+            <li><strong>Clean Architecture:</strong> Separation of concerns, reusable patterns</li>
+            <li><strong>Performance:</strong> Fast load times, smooth animations</li>
+            <li><strong>Maintainability:</strong> Well-structured code, clear naming</li>
+            <li><strong>Extensibility:</strong> Easy to add new features and topics</li>
+        </ul>
+
+        <h2>8.3 Future Enhancement Ideas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Enhancement</th>
+                    <th>Description</th>
+                    <th>Complexity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Real AI Integration</strong></td>
+                    <td>Connect to OpenAI, Claude, or Gemini APIs</td>
+                    <td><span class="badge badge-warning">Medium</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Chat History</strong></td>
+                    <td>Save conversations to localStorage or database</td>
+                    <td><span class="badge badge-success">Easy</span></td>
+                </tr>
+                <tr>
+                    <td><strong>User Profiles</strong></td>
+                    <td>Personalized advice based on user preferences</td>
+                    <td><span class="badge badge-warning">Medium</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Pomodoro Timer</strong></td>
+                    <td>Built-in timer with notifications</td>
+                    <td><span class="badge badge-success">Easy</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Task Tracker</strong></td>
+                    <td>Actual task management functionality</td>
+                    <td><span class="badge badge-warning">Medium</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Voice Input</strong></td>
+                    <td>Speech-to-text for hands-free use</td>
+                    <td><span class="badge badge-warning">Medium</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Export Conversations</strong></td>
+                    <td>Download chat as PDF or text file</td>
+                    <td><span class="badge badge-success">Easy</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-language</strong></td>
+                    <td>i18n support for global users</td>
+                    <td><span class="badge badge-info">Hard</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>8.4 Learning Outcomes</h2>
+        <p>This project demonstrates:</p>
+        <ul>
+            <li>Modern React patterns with hooks (useState, useEffect, useRef)</li>
+            <li>TypeScript interfaces and type safety</li>
+            <li>Next.js App Router file-based routing</li>
+            <li>Tailwind CSS utility-first styling</li>
+            <li>Client-side state management</li>
+            <li>Responsive design principles</li>
+            <li>User experience optimization</li>
+            <li>Pattern matching and simple AI logic</li>
+        </ul>
+
+        <h2>8.5 Resources</h2>
+        <ul>
+            <li><strong>Next.js Documentation:</strong> <code>https://nextjs.org/docs</code></li>
+            <li><strong>React Documentation:</strong> <code>https://react.dev</code></li>
+            <li><strong>Tailwind CSS:</strong> <code>https://tailwindcss.com/docs</code></li>
+            <li><strong>TypeScript Handbook:</strong> <code>https://www.typescriptlang.org/docs</code></li>
+            <li><strong>Project Repository:</strong> Check package.json for repository URL</li>
+        </ul>
+
+        <h2>8.6 Quick Reference Commands</h2>
+        <pre><code># Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# View in browser
+http://localhost:3000</code></pre>
+
+        <div class="highlight">
+            <strong>📚 Documentation Files:</strong>
+            <ul style="margin-top: 10px; margin-bottom: 0;">
+                <li><code>README.md</code> - Project overview and setup</li>
+                <li><code>AI_AGENT_GUIDE.md</code> - User guide and customization</li>
+                <li><code>CODEBASE_DOCUMENTATION.html</code> - This technical document</li>
+            </ul>
+        </div>
+
+        <h2>8.7 Final Notes</h2>
+        <p>
+            This codebase serves as both a functional productivity assistant and a learning template for building
+            AI-powered chat interfaces with modern web technologies. Feel free to extend, customize, and adapt it
+            for your own projects!
+        </p>
+
+        <div class="success-box">
+            <strong>✅ Ready to Deploy:</strong> This application can be deployed to Vercel, Netlify, or any platform
+            supporting Next.js with zero additional configuration required.
+        </div>
+
+        <hr style="margin: 40px 0; border: none; border-top: 2px solid #ddd;">
+
+        <p style="text-align: center; color: #666; margin-top: 40px;">
+            <strong>End of Documentation</strong><br>
+            For questions or contributions, refer to the project repository.<br>
+            <em>Built with ❤️ using Next.js, React, TypeScript, and Tailwind CSS</em>
+        </p>
+    </div>
+
+</body>
+</html>
